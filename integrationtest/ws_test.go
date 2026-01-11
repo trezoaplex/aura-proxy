@@ -44,9 +44,9 @@ func TestProxyWebSocketIntegration(t *testing.T) {
 			Port:      44999, // local test port for proxy
 			IsMainnet: true,
 
-			// For Solana:
-			Solana: configtypes.SolanaConfig{
-				WSHostNodes: configtypes.SolanaNodes{configtypes.SolanaNode{URL: u}}, // If your solana adapter uses WS
+			// For Trezoa:
+			Trezoa: configtypes.TrezoaConfig{
+				WSHostNodes: configtypes.TrezoaNodes{configtypes.TrezoaNode{URL: u}}, // If your trezoa adapter uses WS
 			},
 		},
 		Service: configtypes.ServiceConfig{

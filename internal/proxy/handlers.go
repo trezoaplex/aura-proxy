@@ -10,7 +10,7 @@ import (
 	"github.com/adm-metaex/aura-api/pkg/types"
 	"github.com/labstack/echo/v4"
 
-	"aura-proxy/internal/pkg/chains/solana"
+	"aura-proxy/internal/pkg/chains/trezoa"
 	"aura-proxy/internal/pkg/metrics"
 	"aura-proxy/internal/pkg/transport"
 	"aura-proxy/internal/pkg/util"
@@ -166,14 +166,14 @@ func (p *proxy) RequestPrepareMiddleware() echo.MiddlewareFunc {
 			if len(cc.GetRPCRequestsParsed()) == 0 {
 				return c.NoContent(http.StatusOK)
 			}
-			isGPARequest := slices.Contains(cc.GetReqMethods(), solana.GetProgramAccounts)
+			isGPARequest := slices.Contains(cc.GetReqMethods(), trezoa.GetProgramAccounts)
 			if isGPARequest && cc.GetArrayRequested() {
 				return echo.NewHTTPError(http.StatusBadRequest, util.ErrGPAArrayRequest)
 			}
 			cc.SetIsGPARequest(isGPARequest)
 			var isDasRequest bool
 			for _, method := range cc.GetReqMethods() {
-				if _, ok := solana.CNFTMethodList[method]; ok {
+				if _, ok := trezoa.CNFTMethodList[method]; ok {
 					isDasRequest = true
 					break
 				}

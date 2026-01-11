@@ -26,7 +26,7 @@ type testTokenChecker struct{}
 func (t *testTokenChecker) CheckToken(cc *echoUtil.CustomContext, token string) (*auraProto.UserWithTokens, error) {
 	cc.SetSubscription(&auraProto.SubscriptionWithPricing{
 		Pricing: &auraProto.Pricing{
-			SolanaWebsocket: &auraProto.PricingModel{
+			TrezoaWebsocket: &auraProto.PricingModel{
 				RequestsPerSecond: 10,
 			},
 		},

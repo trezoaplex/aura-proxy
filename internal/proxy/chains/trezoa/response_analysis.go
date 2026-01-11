@@ -1,4 +1,4 @@
-package solana
+package trezoa
 
 import (
 	"bytes"
@@ -7,9 +7,9 @@ import (
 	"strings"
 
 	"github.com/buger/jsonparser"
-	"github.com/gagliardetto/solana-go/rpc/jsonrpc"
+	"github.com/gagliardetto/trezoa-go/rpc/jsonrpc"
 
-	"aura-proxy/internal/pkg/chains/solana"
+	"aura-proxy/internal/pkg/chains/trezoa"
 	"aura-proxy/internal/pkg/util"
 	"aura-proxy/internal/pkg/util/echo"
 )
@@ -37,8 +37,8 @@ func rpcErrorAnalysis(errs []error) (firstSlotOnNode int64, invalidReqErr bool, 
 			continue
 		}
 
-		if rpcErr.Code == solana.BlockCleanedUpErrCode {
-			slot, parseErr := solana.GetFirstAvailableSlot(rpcErr.Message)
+		if rpcErr.Code == trezoa.BlockCleanedUpErrCode {
+			slot, parseErr := trezoa.GetFirstAvailableSlot(rpcErr.Message)
 			if parseErr == nil {
 				firstSlotOnNode = int64(slot)
 			}
@@ -46,14 +46,14 @@ func rpcErrorAnalysis(errs []error) (firstSlotOnNode int64, invalidReqErr bool, 
 
 		method, _ := rpcErr.Data.(string) // assigned rpcMethod in decodeNodeResponse()
 
-		// LongTermStorageSlotSkippedErrCode - https://support.quicknode.com/hc/en-us/articles/5793700679441-Why-are-slots-blocks-missing-on-Solana-
+		// LongTermStorageSlotSkippedErrCode - https://support.quicknode.com/hc/en-us/articles/5793700679441-Why-are-slots-blocks-missing-on-Trezoa-
 		switch rpcErr.Code {
-		case solana.SendTransactionPreflightFailureErrCode, solana.TransactionSignatureVerificationFailureErrCode,
-			solana.TransactionPrecompileVerificationFailureErrCode, solana.TransactionSignatureLenMismatchErrCode,
-			solana.UnsupportedTransactionVersionErrCode, solana.ParseErrCode, solana.InvalidRequestErrCode,
-			solana.InvalidParamsErrCode, solana.SlotSkippedErrCode, solana.LongTermStorageSlotSkippedErrCode,
-			solana.BlockNotAvailableErrCode, solana.BlockStatusNotAvailableYetErrCode:
-			if rpcErr.Code == solana.InvalidParamsErrCode &&
+		case trezoa.SendTransactionPreflightFailureErrCode, trezoa.TransactionSignatureVerificationFailureErrCode,
+			trezoa.TransactionPrecompileVerificationFailureErrCode, trezoa.TransactionSignatureLenMismatchErrCode,
+			trezoa.UnsupportedTransactionVersionErrCode, trezoa.ParseErrCode, trezoa.InvalidRequestErrCode,
+			trezoa.InvalidParamsErrCode, trezoa.SlotSkippedErrCode, trezoa.LongTermStorageSlotSkippedErrCode,
+			trezoa.BlockNotAvailableErrCode, trezoa.BlockStatusNotAvailableYetErrCode:
+			if rpcErr.Code == trezoa.InvalidParamsErrCode &&
 				(strings.Contains(rpcErr.Message, "BigTable query failed (maybe timeout due to too large range") ||
 					strings.Contains(rpcErr.Message, "blockstore error")) {
 				break
@@ -74,7 +74,7 @@ func rpcErrorAnalysis(errs []error) (firstSlotOnNode int64, invalidReqErr bool, 
 			continue
 		}
 		// TODO: maybe jail all methods in this case
-		// if rpcErr.Code == solana.NodeUnhealthyErrCode {}
+		// if rpcErr.Code == trezoa.NodeUnhealthyErrCode {}
 
 		joinedErr = fmt.Sprintf("%srpcErr: code %d %s; ", joinedErr, rpcErr.Code, rpcErr.Message)
 	}
@@ -86,7 +86,7 @@ func rpcErrorAnalysis(errs []error) (firstSlotOnNode int64, invalidReqErr bool, 
 	return
 }
 func isMethodNotAvailableByErrCode(code int) bool {
-	return code == solana.MethodNotFoundErrCode || code == solana.TransactionHistoryNotAvailableErrCode
+	return code == trezoa.MethodNotFoundErrCode || code == trezoa.TransactionHistoryNotAvailableErrCode
 }
 func decodeNodeResponse(c *echo.CustomContext, body []byte) (errs []error) {
 	// clean possible old value
@@ -161,7 +161,7 @@ func checkRPCResp(body []byte, reqMethod string) (int, error) {
 		}
 	}
 
-	if reqMethod == solana.GetBlock {
+	if reqMethod == trezoa.GetBlock {
 		res, _, _, _ := jsonparser.Get(body, resultField)
 		if bytes.Equal(res, EmptyResponse) {
 			return 0, ErrEmptyResponseField

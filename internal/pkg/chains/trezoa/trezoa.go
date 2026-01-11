@@ -1,4 +1,4 @@
-package solana
+package trezoa
 
 import (
 	"errors"
@@ -7,8 +7,8 @@ import (
 )
 
 const (
-	ChainName           = "solana"
-	DasChainName        = "solana-das"
+	ChainName           = "trezoa"
+	DasChainName        = "trezoa-das"
 	EclipseChainName    = "eclipse"
 	EclipseDasChainName = "eclipse-das"
 )
@@ -74,7 +74,7 @@ var MethodList = map[string]uint{
 	SendTransaction:                   3,
 	SimulateTransaction:               3,
 
-	// deprecated methods, but works now on solana mainnet
+	// deprecated methods, but works now on trezoa mainnet
 	GetConfirmedBlock:                 3,
 	GetConfirmedBlocks:                3,
 	GetConfirmedBlocksWithLimit:       3,
@@ -87,7 +87,7 @@ var MethodList = map[string]uint{
 	GetSnapshotSlot:                   3,
 }
 
-// https://docs.solana.com/api/http
+// https://docs.trezoa.com/api/http
 const (
 	GetAccountInfo                    = "getAccountInfo"
 	SendTransaction                   = "sendTransaction"

@@ -20,7 +20,7 @@ import (
 	"aura-proxy/internal/pkg/log"
 	"aura-proxy/internal/pkg/metrics"
 	echoUtil "aura-proxy/internal/pkg/util/echo"
-	"aura-proxy/internal/proxy/chains/solana"
+	"aura-proxy/internal/proxy/chains/trezoa"
 	"aura-proxy/internal/proxy/config"
 	"aura-proxy/internal/proxy/middlewares"
 )
@@ -133,30 +133,30 @@ func InitProxy(ctx context.Context, cancel context.CancelFunc, cfg config.Config
 }
 
 func (p *proxy) initAdapters(cfg *config.Config) error { //nolint:gocritic
-	// Conditionally initialize SolanaAdapter.
-	if len(cfg.Proxy.Solana.BasicRouteNodes) > 0 || len(cfg.Proxy.Solana.WSHostNodes) > 0 || len(cfg.Proxy.Solana.DasAPINodes) > 0 || len(cfg.Proxy.Solana.Providers) > 0 {
+	// Conditionally initialize TrezoaAdapter.
+	if len(cfg.Proxy.Trezoa.BasicRouteNodes) > 0 || len(cfg.Proxy.Trezoa.WSHostNodes) > 0 || len(cfg.Proxy.Trezoa.DasAPINodes) > 0 || len(cfg.Proxy.Trezoa.Providers) > 0 {
 		// Create a method router
-		methodRouter, err := solana.NewMethodBasedRouter(&cfg.Proxy.Solana)
+		methodRouter, err := trezoa.NewMethodBasedRouter(&cfg.Proxy.Trezoa)
 		if err != nil {
 			return fmt.Errorf("creating method router: %w", err)
 		}
-		solanaAdapter, err := solana.NewSolanaAdapter(methodRouter, cfg.Proxy.IsMainnet)
+		trezoaAdapter, err := trezoa.NewTrezoaAdapter(methodRouter, cfg.Proxy.IsMainnet)
 		if err != nil {
-			return fmt.Errorf("NewSolanaAdapter: %s", err)
+			return fmt.Errorf("NewTrezoaAdapter: %s", err)
 		}
-		for _, n := range solanaAdapter.GetHostNames() {
-			p.adapters[n] = solanaAdapter
+		for _, n := range trezoaAdapter.GetHostNames() {
+			p.adapters[n] = trezoaAdapter
 		}
 	}
 
 	// Conditionally initialize EclipseAdapter.
 	if len(cfg.Proxy.Eclipse.DasAPINodes) > 0 || len(cfg.Proxy.Eclipse.BasicRouteNodes) > 0 || len(cfg.Proxy.Eclipse.Providers) > 0 {
 		// Create a method router
-		methodRouter, err := solana.NewMethodBasedRouter(&cfg.Proxy.Eclipse)
+		methodRouter, err := trezoa.NewMethodBasedRouter(&cfg.Proxy.Eclipse)
 		if err != nil {
 			return fmt.Errorf("creating method router: %w", err)
 		}
-		eclipseAdapter, err := solana.NewEclipseAdapter(methodRouter, cfg.Proxy.IsMainnet)
+		eclipseAdapter, err := trezoa.NewEclipseAdapter(methodRouter, cfg.Proxy.IsMainnet)
 		if err != nil {
 			return fmt.Errorf("NewEclipseAdapter: %s", err)
 		}

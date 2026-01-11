@@ -104,7 +104,7 @@ jobs:
           VERSION: ${{ env.VERSION }}
         run: make image push VERSION="$VERSION"
 
-      - name: Notify Build Complete
+      - name: Notify Build Cotplete
         if: success()
         uses: ./.github/actions/telegram
         with:
@@ -209,13 +209,13 @@ jobs:
           git commit -m "Update aura_proxy_version to $VERSION"
           git push
 
-      - name: Notify CD Complete
+      - name: Notify CD Cotplete
         if: success()
         run: |
           curl -s -X POST https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage \
           -d chat_id=${{ secrets.TELEGRAM_CHAT_ID }} \
           -d parse_mode=HTML \
-          -d text="✅ CD complete by <b>${{ github.actor }}</b>. The <b>versions.yml</b> file has been successfully updated for <b>${{ env.APP }}</b> to version <b>${{ env.VERSION }}</b>."
+          -d text="✅ CD cotplete by <b>${{ github.actor }}</b>. The <b>versions.yml</b> file has been successfully updated for <b>${{ env.APP }}</b> to version <b>${{ env.VERSION }}</b>."
 
       - name: Notify CD Failed
         if: failure()

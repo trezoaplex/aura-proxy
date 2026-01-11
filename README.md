@@ -2,7 +2,7 @@
 
 The Aura Proxy serves as an intermediary between users and processing providers.
 
-This diagram illustrates the complete project architecture, with the red oval highlighting the functionality contained in this repository.
+This diagram illustrates the cotplete project architecture, with the red oval highlighting the functionality contained in this repository.
 
 ![](./doc/proxy.jpg)
 
@@ -25,7 +25,7 @@ All request statistics are initially cached locally on the proxy side before bei
 
 Aura Proxy requires the Aura API to be running before it can function properly.
 
-Then `.env` file should be created. There is example config in `.env.example`.
+Then `.env` file should be created. There is exatple config in `.env.exatple`.
 
 Command to launch project without docker:
 
@@ -43,11 +43,11 @@ Aura Proxy supports a flexible method-based routing system that allows fine-grai
 
 ## Configuration Format
 
-Aura Proxy configuration is provided through environment variables or `.env` files. For complex structures like the method-based routing configuration, JSON format is used.
+Aura Proxy configuration is provided through environment variables or `.env` files. For cotplex structures like the method-based routing configuration, JSON format is used.
 
-## Configuration Example
+## Configuration Exatple
 
-The following example shows how to configure the `PROXY_SOLANA_CONFIG` environment variable:
+The following exatple shows how to configure the `PROXY_SOLANA_CONFIG` environment variable:
 
 ```json
 {
@@ -75,7 +75,7 @@ The following example shows how to configure the `PROXY_SOLANA_CONFIG` environme
       "name": "primary_provider",
       "endpoints": [
         {
-          "url": "https://primary1.example.com/path",
+          "url": "https://primary1.exatple.com/path",
           "weight": 20,
           "nodeType": {
             "name": "archive_node"
@@ -84,7 +84,7 @@ The following example shows how to configure the `PROXY_SOLANA_CONFIG` environme
           "handleOther": true
         },
         {
-          "url": "https://primary2.example.com/path",
+          "url": "https://primary2.exatple.com/path",
           "weight": 10,
           "nodeType": {
             "name": "archive_node"
@@ -94,7 +94,7 @@ The following example shows how to configure the `PROXY_SOLANA_CONFIG` environme
           "handleWebSocket": true
         },
         {
-          "url": "https://primary3.example.com/path",
+          "url": "https://primary3.exatple.com/path",
           "weight": 10,
           "nodeType": {
             "name": "archive_node"
@@ -109,7 +109,7 @@ The following example shows how to configure the `PROXY_SOLANA_CONFIG` environme
       "name": "das_provider",
       "endpoints": [
         {
-          "url": "https://das1.example.com",
+          "url": "https://das1.exatple.com",
           "weight": 10,
           "nodeType": {
             "name": "archive_node"
@@ -117,7 +117,7 @@ The following example shows how to configure the `PROXY_SOLANA_CONFIG` environme
           "methodGroups": ["das_methods"]
         },
         {
-          "url": "https://das2.example.com",
+          "url": "https://das2.exatple.com",
           "weight": 10,
           "nodeType": {
             "name": "archive_node"
@@ -125,7 +125,7 @@ The following example shows how to configure the `PROXY_SOLANA_CONFIG` environme
           "methodGroups": ["das_methods"]
         },
         {
-          "url": "https://das3.example.com",
+          "url": "https://das3.exatple.com",
           "weight": 10,
           "nodeType": {
             "name": "archive_node"
@@ -133,7 +133,7 @@ The following example shows how to configure the `PROXY_SOLANA_CONFIG` environme
           "methodGroups": ["das_methods"]
         },
         {
-          "url": "https://das4.example.com",
+          "url": "https://das4.exatple.com",
           "weight": 10,
           "nodeType": {
             "name": "archive_node"
@@ -146,7 +146,7 @@ The following example shows how to configure the `PROXY_SOLANA_CONFIG` environme
       "name": "specialized_provider",
       "endpoints": [
         {
-          "url": "https://specialized1.example.com",
+          "url": "https://specialized1.exatple.com",
           "weight": 10,
           "methods": ["getAssetProof"],
           "nodeType": {
@@ -187,7 +187,7 @@ Providers represent organizations offering RPC services, with each provider havi
       "name": "provider_name",
       "endpoints": [
         {
-          "url": "https://endpoint-url.example.com"
+          "url": "https://endpoint-url.exatple.com"
           // Configuration for this endpoint
         }
       ]
@@ -223,13 +223,13 @@ When an endpoint has `handleOther: true`, it will ONLY handle methods that are n
 When an endpoint has `handleWebSocket: true`, it will be used for WebSocket connections:
 
 - This flag identifies endpoints that can handle WebSocket protocol 
-- The URL should be provided as standard HTTP/HTTPS URL (e.g., `https://example.com`)
+- The URL should be provided as standard HTTP/HTTPS URL (e.g., `https://exatple.com`)
 - The proxy will automatically convert HTTP URLs to WebSocket URLs (ws/wss) when making WebSocket connections
 - You should only set this on endpoints that support the WebSocket protocol
 - You can have multiple WebSocket endpoints for load balancing and failover
 - The router will distribute WebSocket connections based on endpoint weights (if specified)
 
-### Example Scenarios
+### Exatple Scenarios
 
 1. **Different methods on different endpoints**:
    - If `endpoint-A` handles `getAccountInfo` and `endpoint-B` handles `getTransaction`, each request will be routed to the appropriate endpoint.
@@ -267,7 +267,7 @@ Use `excludeMethods` to prevent an endpoint from handling specific methods, even
       "name": "provider_name",
       "endpoints": [
         {
-          "url": "https://example.com",
+          "url": "https://exatple.com",
           "methodGroups": ["transaction_methods"],
           "excludeMethods": ["sendTransaction"]
         }
@@ -295,7 +295,7 @@ The `weight` property determines the relative probability of an endpoint being s
 
 - Higher weight values increase the likelihood of selection
 - The default weight is 1.0 if not specified
-- In the example above, the endpoint with weight 20 will receive approximately twice as many requests as endpoints with weight 10
+- In the exatple above, the endpoint with weight 20 will receive approximately twice as many requests as endpoints with weight 10
 - Use weights to:
   - Prioritize more reliable or faster endpoints
   - Direct more traffic to endpoints with higher capacity
@@ -303,5 +303,5 @@ The `weight` property determines the relative probability of an endpoint being s
 
 ### Performance Considerations
 
-- The router makes routing decisions in memory, so even complex configurations have minimal performance impact
+- The router makes routing decisions in memory, so even cotplex configurations have minimal performance impact
 - For high-traffic deployments, consider using similar weights across endpoints in each category for predictable load distribution

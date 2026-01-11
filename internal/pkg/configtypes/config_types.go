@@ -8,7 +8,7 @@ import (
 	"github.com/joho/godotenv"
 	"github.com/kelseyhightower/envconfig"
 
-	"aura-proxy/internal/pkg/chains/solana"
+	"aura-proxy/internal/pkg/chains/trezoa"
 )
 
 // struct field names are used for env variable names. Edit with care
@@ -17,8 +17,8 @@ type (
 		CertFile     string `required:"false" split_words:"true"`
 		AuraGRPCHost string `envconfig:"PROXY_AURA_GRPC_HOST" required:"true" split_words:"true"`
 
-		Solana  SolanaConfig `envconfig:"PROXY_SOLANA_CONFIG" required:"true" split_words:"true"`
-		Eclipse SolanaConfig `envconfig:"PROXY_ECLIPSE_CONFIG" required:"false" split_words:"true"`
+		Trezoa  TrezoaConfig `envconfig:"PROXY_SOLANA_CONFIG" required:"true" split_words:"true"`
+		Eclipse TrezoaConfig `envconfig:"PROXY_ECLIPSE_CONFIG" required:"false" split_words:"true"`
 		Chains  Chains       `required:"false" split_words:"true"`
 
 		Port        uint64 `required:"true" split_words:"true"`
@@ -26,11 +26,11 @@ type (
 
 		IsMainnet bool `required:"true" default:"true" split_words:"true"`
 	}
-	SolanaConfig struct {
+	TrezoaConfig struct {
 		// Legacy configuration (for backward compatibility)
-		DasAPINodes     SolanaNodes `json:"dasAPINodes"`
-		BasicRouteNodes SolanaNodes `json:"basicRouteNodes"`
-		WSHostNodes     SolanaNodes `json:"WSHostNodes"`
+		DasAPINodes     TrezoaNodes `json:"dasAPINodes"`
+		BasicRouteNodes TrezoaNodes `json:"basicRouteNodes"`
+		WSHostNodes     TrezoaNodes `json:"WSHostNodes"`
 
 		// Method groups shared across providers
 		MethodGroups []MethodGroupConfig `json:"methodGroups,omitempty"`
@@ -48,7 +48,7 @@ type (
 	EndpointConfig struct {
 		URL             string          `json:"url"`
 		Weight          float64         `json:"weight,omitempty"`          // Default: 1.0
-		NodeType        solana.NodeType `json:"nodeType,omitempty"`        // For backward compatibility
+		NodeType        trezoa.NodeType `json:"nodeType,omitempty"`        // For backward compatibility
 		Methods         []string        `json:"methods,omitempty"`         // Methods this endpoint handles well
 		ExcludeMethods  []string        `json:"excludeMethods,omitempty"`  // Methods to exclude
 		MethodGroups    []string        `json:"methodGroups,omitempty"`    // Named method groups
@@ -96,11 +96,11 @@ func LoadFile[T PossibleConfig](envFile string) (c T, err error) {
 }
 
 type (
-	SolanaNodes []SolanaNode
-	SolanaNode  struct {
+	TrezoaNodes []TrezoaNode
+	TrezoaNode  struct {
 		URL      WrappedURL
 		Provider string
-		NodeType solana.NodeType
+		NodeType trezoa.NodeType
 	}
 	Chains map[string]Chain
 	Chain  struct {
@@ -111,7 +111,7 @@ type (
 	WrappedURL url.URL
 )
 
-func (s *SolanaConfig) Decode(value string) error {
+func (s *TrezoaConfig) Decode(value string) error {
 	if value == "" {
 		return nil
 	}
@@ -119,7 +119,7 @@ func (s *SolanaConfig) Decode(value string) error {
 	return json.Unmarshal([]byte(value), &s)
 }
 
-func (c *SolanaNodes) Decode(value string) error {
+func (c *TrezoaNodes) Decode(value string) error {
 	if value == "" {
 		return nil
 	}

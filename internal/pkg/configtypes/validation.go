@@ -11,9 +11,9 @@ func (p ProxyConfig) Validate(possibleChains map[string]map[string]uint) error {
 	if p.Port == 0 {
 		return ErrInvalidPort
 	}
-	err := p.Solana.Validate()
+	err := p.Trezoa.Validate()
 	if err != nil {
-		return fmt.Errorf("solana config: %s", err)
+		return fmt.Errorf("trezoa config: %s", err)
 	}
 	if err := p.Eclipse.Validate(); err != nil {
 		return fmt.Errorf("eclipse config: %s", err)
@@ -26,7 +26,7 @@ func (p ProxyConfig) Validate(possibleChains map[string]map[string]uint) error {
 	return nil
 }
 
-func (s SolanaConfig) Validate() error { //nolint:gocritic
+func (s TrezoaConfig) Validate() error { //nolint:gocritic
 	for i := range s.DasAPINodes {
 		err := s.DasAPINodes[i].URL.Validate()
 		if err != nil {

@@ -1,10 +1,10 @@
-package solana
+package trezoa
 
 import (
 	"sync"
 	"time"
 
-	"aura-proxy/internal/pkg/chains/solana"
+	"aura-proxy/internal/pkg/chains/trezoa"
 	"aura-proxy/internal/pkg/log"
 	"aura-proxy/internal/pkg/models"
 	"aura-proxy/internal/pkg/util/echo"
@@ -14,7 +14,7 @@ type (
 	ProxyTarget struct {
 		availableMethods map[string]targetRestriction
 		provider         string
-		targetType       solana.NodeType
+		targetType       trezoa.NodeType
 		url              string
 		reqCounter       uint64
 		reqLimit         uint64
@@ -41,7 +41,7 @@ const (
 	limitWindowSeconds          = 10
 )
 
-func NewProxyTarget(urlWithMethods models.URLWithMethods, reqLimit uint64, provider string, targetType solana.NodeType) *ProxyTarget {
+func NewProxyTarget(urlWithMethods models.URLWithMethods, reqLimit uint64, provider string, targetType trezoa.NodeType) *ProxyTarget {
 	pt := ProxyTarget{
 		url:              urlWithMethods.URL,
 		reqLimit:         reqLimit,
@@ -77,8 +77,8 @@ func (t *ProxyTarget) isAvailable(reqMethods []string, reqType models.TokenType,
 		if !iSupportedMethod {
 			return false, failedReqs, lastRespTime
 		}
-		if solana.BlockRelatedMethod(rm) {
-			notContainBlock := t.targetType.Name != solana.ArchiveSolanaNode && c.GetReqBlock() < calculateSlot(mainnetSlot, getSlotTime, t.targetType.AvailableSlotsHistory)
+		if trezoa.BlockRelatedMethod(rm) {
+			notContainBlock := t.targetType.Name != trezoa.ArchiveTrezoaNode && c.GetReqBlock() < calculateSlot(mainnetSlot, getSlotTime, t.targetType.AvailableSlotsHistory)
 			if notContainBlock {
 				return false, failedReqs, lastRespTime
 			}
@@ -89,7 +89,7 @@ func (t *ProxyTarget) isAvailable(reqMethods []string, reqType models.TokenType,
 		}
 		if reqType == models.ReliableTokenType && am.errCounter > failedReqs { // return higher errCounter for current target
 			failedReqs = am.errCounter
-			if t.targetType.Name != solana.ArchiveSolanaNode && solana.TxRelatedMethod(rm) {
+			if t.targetType.Name != trezoa.ArchiveTrezoaNode && trezoa.TxRelatedMethod(rm) {
 				failedReqs = failedReqs*2 + noFullHistoryPenalty
 			}
 		}

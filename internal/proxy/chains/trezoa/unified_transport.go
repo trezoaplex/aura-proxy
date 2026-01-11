@@ -1,4 +1,4 @@
-package solana
+package trezoa
 
 import (
 	"context"
@@ -10,7 +10,7 @@ import (
 
 	"github.com/labstack/echo/v4"
 
-	"aura-proxy/internal/pkg/chains/solana"
+	"aura-proxy/internal/pkg/chains/trezoa"
 	"aura-proxy/internal/pkg/log"
 	"aura-proxy/internal/pkg/metrics"
 	"aura-proxy/internal/pkg/transport"
@@ -141,7 +141,7 @@ func (t *UnifiedTransport) executeWithRetries(c *echoUtil.CustomContext) (respBo
 	var targetIndex int
 
 	// Check if this is a DAS method to enable fast path
-	_, isDASMethod := solana.CNFTMethodList[primaryMethod]
+	_, isDASMethod := trezoa.CNFTMethodList[primaryMethod]
 
 	for attempts = 0; attempts < t.maxAttempts; attempts++ {
 		// Check for context cancellation

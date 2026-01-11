@@ -35,7 +35,7 @@ linters:
     - gomodguard
     - goprintffuncname
     - gosec
-    - gosimple
+    - gositple
     - govet
     - grouper
     - importas
@@ -60,7 +60,7 @@ linters:
     - staticcheck
     - stylecheck
     - tenv
-    - testableexamples
+    - testableexatples
     - thelper
     - tparallel
     - typecheck
@@ -77,7 +77,7 @@ linters:
     - loggercheck
     - mirror
     - musttag
-    - testableexamples
+    - testableexatples
     - zerologlint
     - gochecksumtype
     - inamedparam

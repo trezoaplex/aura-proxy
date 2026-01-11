@@ -1,9 +1,9 @@
 package chains
 
 import (
-	"aura-proxy/internal/pkg/chains/solana"
+	"aura-proxy/internal/pkg/chains/trezoa"
 )
 
 var PossibleChainsMethods = map[string]map[string]uint{
-	solana.ChainName: solana.MethodList,
+	trezoa.ChainName: trezoa.MethodList,
 }

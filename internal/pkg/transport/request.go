@@ -12,10 +12,10 @@ import (
 	"unicode"
 
 	"github.com/adm-metaex/aura-api/pkg/types"
-	"github.com/gagliardetto/solana-go/rpc/jsonrpc"
+	"github.com/gagliardetto/trezoa-go/rpc/jsonrpc"
 	"github.com/labstack/echo/v4"
 
-	"aura-proxy/internal/pkg/chains/solana"
+	"aura-proxy/internal/pkg/chains/trezoa"
 	"aura-proxy/internal/pkg/log"
 	"aura-proxy/internal/pkg/metrics"
 	"aura-proxy/internal/pkg/util"
@@ -27,7 +27,7 @@ var (
 	ErrInvalidContentType = errors.New("supplied content type is not allowed. Content-Type: application/json is required")
 )
 var (
-	MethodNotFoundRPCError = types.NewRPCError(solana.MethodNotFoundErrCode, "Method not found", nil)
+	MethodNotFoundRPCError = types.NewRPCError(trezoa.MethodNotFoundErrCode, "Method not found", nil)
 	ParseErrorResponse     = types.NewRPCErrorResponse(types.ParseError, nil)
 )
 

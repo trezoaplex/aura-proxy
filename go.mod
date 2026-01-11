@@ -7,7 +7,7 @@ replace github.com/adm-metaex/aura-api => github.com/adm-metaex/aura-api v0.5.0
 require (
 	github.com/adm-metaex/aura-api v0.5.0
 	github.com/buger/jsonparser v1.1.1
-	github.com/gagliardetto/solana-go v1.12.0
+	github.com/gagliardetto/trezoa-go v1.12.0
 	github.com/google/uuid v1.6.0
 	github.com/gorilla/websocket v1.4.2
 	github.com/joho/godotenv v1.5.1

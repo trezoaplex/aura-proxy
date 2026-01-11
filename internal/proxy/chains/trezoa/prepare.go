@@ -1,20 +1,20 @@
-package solana
+package trezoa
 
 import (
 	"encoding/json"
 
 	"github.com/adm-metaex/aura-api/pkg/types"
 
-	solanaTypes "aura-proxy/internal/pkg/chains/solana"
+	trezoaTypes "aura-proxy/internal/pkg/chains/trezoa"
 	"aura-proxy/internal/pkg/transport"
 	"aura-proxy/internal/pkg/util"
 	echoUtil "aura-proxy/internal/pkg/util/echo"
 )
 
-var BlockMethodsParamsRPCErr = types.NewRPCError(solanaTypes.InvalidParamsErrCode, "`params` should have at least 1 argument(s)", nil)
+var BlockMethodsParamsRPCErr = types.NewRPCError(trezoaTypes.InvalidParamsErrCode, "`params` should have at least 1 argument(s)", nil)
 
 func (s *Adapter) PreparePostReq(c *echoUtil.CustomContext) *types.RPCResponse {
-	cp := util.NewRuntimeCheckpoint("solanaAdapter.PreparePostReq")
+	cp := util.NewRuntimeCheckpoint("trezoaAdapter.PreparePostReq")
 
 	parsedReqs, arrayRequested, rpcErrResponse := transport.ParseJSONRPCRequestBody(c.GetReqBody, s.GetAvailableMethods(), false)
 	if rpcErrResponse != nil {
@@ -49,14 +49,14 @@ func getContextValueForRequest(rpcMethod string, parsedRequests types.RPCRequest
 	}
 
 	switch parsedRequests[0].Method {
-	case solanaTypes.GetSignaturesForAddress, solanaTypes.GetTokenAccountsByOwner, solanaTypes.GetAccountInfo, solanaTypes.GetProgramAccounts,
-		solanaTypes.GetStakeActivation, solanaTypes.GetTokenAccountBalance, solanaTypes.GetTokenAccountsByDelegate,
-		solanaTypes.GetTokenLargestAccounts, solanaTypes.GetTokenSupply, solanaTypes.IsBlockhashValid, solanaTypes.GetTransaction,
-		solanaTypes.GetBalance:
+	case trezoaTypes.GetSignaturesForAddress, trezoaTypes.GetTokenAccountsByOwner, trezoaTypes.GetAccountInfo, trezoaTypes.GetProgramAccounts,
+		trezoaTypes.GetStakeActivation, trezoaTypes.GetTokenAccountBalance, trezoaTypes.GetTokenAccountsByDelegate,
+		trezoaTypes.GetTokenLargestAccounts, trezoaTypes.GetTokenSupply, trezoaTypes.IsBlockhashValid, trezoaTypes.GetTransaction,
+		trezoaTypes.GetBalance:
 		if paramsArr, ok := parsedRequests[0].Params.([]interface{}); ok && len(paramsArr) > 0 {
 			res, _ = paramsArr[0].(string)
 		}
-	case solanaTypes.GetBlock, solanaTypes.GetBlocks, solanaTypes.GetBlockCommitment, solanaTypes.GetBlocksWithLimit, solanaTypes.GetBlockTime:
+	case trezoaTypes.GetBlock, trezoaTypes.GetBlocks, trezoaTypes.GetBlockCommitment, trezoaTypes.GetBlocksWithLimit, trezoaTypes.GetBlockTime:
 		if paramsArr, ok := parsedRequests[0].Params.([]interface{}); ok && len(paramsArr) > 0 {
 			resNumber, _ := paramsArr[0].(json.Number)
 			res = resNumber.String()
@@ -70,7 +70,7 @@ func blockMethodsValidation(parsedReqs types.RPCRequests) (int64, *types.RPCResp
 	var block int64
 
 	for _, req := range parsedReqs {
-		if !solanaTypes.BlockRelatedMethod(req.Method) {
+		if !trezoaTypes.BlockRelatedMethod(req.Method) {
 			continue
 		}
 

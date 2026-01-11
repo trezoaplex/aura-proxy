@@ -1,4 +1,4 @@
-package solana
+package trezoa
 
 import (
 	"net/url"
@@ -7,7 +7,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"aura-proxy/internal/pkg/chains/solana"
+	"aura-proxy/internal/pkg/chains/trezoa"
 	"aura-proxy/internal/pkg/configtypes"
 	"aura-proxy/internal/pkg/util/balancer"
 )
@@ -19,13 +19,13 @@ func (m *mockBalancer) GetNext(excludedIndices []int) (*ProxyTarget, int, error)
 func (m *mockBalancer) IsAvailable() bool                                        { return true }
 func (m *mockBalancer) GetTargetsCount() int                                     { return 1 }
 
-// Helper function to create a minimal SolanaConfig
-func createTestConfig() *configtypes.SolanaConfig {
-	return &configtypes.SolanaConfig{
+// Helper function to create a minimal TrezoaConfig
+func createTestConfig() *configtypes.TrezoaConfig {
+	return &configtypes.TrezoaConfig{
 		MethodGroups: []configtypes.MethodGroupConfig{},
 		Providers:    []configtypes.ProviderConfig{},
-		DasAPINodes:  configtypes.SolanaNodes{},
-		WSHostNodes:  configtypes.SolanaNodes{},
+		DasAPINodes:  configtypes.TrezoaNodes{},
+		WSHostNodes:  configtypes.TrezoaNodes{},
 	}
 }
 
@@ -36,16 +36,16 @@ func createURL(urlStr string) configtypes.WrappedURL {
 }
 
 // Helper function to create NodeType instances
-func basicNodeType() solana.NodeType {
-	return solana.NodeType{Name: "basic_node", AvailableSlotsHistory: 0}
+func basicNodeType() trezoa.NodeType {
+	return trezoa.NodeType{Name: "basic_node", AvailableSlotsHistory: 0}
 }
 
-func extendedNodeType() solana.NodeType {
-	return solana.NodeType{Name: "extended_node", AvailableSlotsHistory: 0}
+func extendedNodeType() trezoa.NodeType {
+	return trezoa.NodeType{Name: "extended_node", AvailableSlotsHistory: 0}
 }
 
-func archiveNodeType() solana.NodeType {
-	return solana.NodeType{Name: "archive_node", AvailableSlotsHistory: 0}
+func archiveNodeType() trezoa.NodeType {
+	return trezoa.NodeType{Name: "archive_node", AvailableSlotsHistory: 0}
 }
 
 // TestMethodBasedRouter_NewRouter tests the basic construction of the router
@@ -165,7 +165,7 @@ func TestMethodBasedRouter_LegacyConfig(t *testing.T) {
 	config := createTestConfig()
 
 	// Add DAS nodes
-	config.DasAPINodes = []configtypes.SolanaNode{
+	config.DasAPINodes = []configtypes.TrezoaNode{
 		{
 			URL:      createURL("https://das1.example.com"),
 			Provider: "das_provider_1",
@@ -179,7 +179,7 @@ func TestMethodBasedRouter_LegacyConfig(t *testing.T) {
 	}
 
 	// Add WebSocket nodes
-	config.WSHostNodes = []configtypes.SolanaNode{
+	config.WSHostNodes = []configtypes.TrezoaNode{
 		{
 			URL:      createURL("https://ws1.example.com"),
 			Provider: "ws_provider",
@@ -188,7 +188,7 @@ func TestMethodBasedRouter_LegacyConfig(t *testing.T) {
 	}
 
 	// Add basic route nodes
-	config.BasicRouteNodes = []configtypes.SolanaNode{
+	config.BasicRouteNodes = []configtypes.TrezoaNode{
 		{
 			URL:      createURL("https://basic1.example.com"),
 			Provider: "basic_provider_1",
@@ -207,7 +207,7 @@ func TestMethodBasedRouter_LegacyConfig(t *testing.T) {
 	require.NotNil(t, router)
 
 	// Check that DAS methods are supported
-	for method := range solana.CNFTMethodList {
+	for method := range trezoa.CNFTMethodList {
 		assert.Contains(t, router.supportedMethods, method)
 		balancer, found := router.GetBalancerForMethod(method)
 		assert.True(t, found)
@@ -394,7 +394,7 @@ func TestMethodBasedRouter_WebSocket(t *testing.T) {
 
 	// Test with legacy config
 	legacyConfig := createTestConfig()
-	legacyConfig.WSHostNodes = []configtypes.SolanaNode{
+	legacyConfig.WSHostNodes = []configtypes.TrezoaNode{
 		{
 			URL:      createURL("https://ws2.example.com"),
 			Provider: "legacy_ws",
@@ -417,7 +417,7 @@ func TestMethodBasedRouter_ConfigEquivalence(t *testing.T) {
 	legacyConfig := createTestConfig()
 
 	// Add DAS nodes
-	legacyConfig.DasAPINodes = []configtypes.SolanaNode{
+	legacyConfig.DasAPINodes = []configtypes.TrezoaNode{
 		{
 			URL:      createURL("https://das1.example.com"),
 			Provider: "das_provider",
@@ -426,7 +426,7 @@ func TestMethodBasedRouter_ConfigEquivalence(t *testing.T) {
 	}
 
 	// Add WebSocket nodes
-	legacyConfig.WSHostNodes = []configtypes.SolanaNode{
+	legacyConfig.WSHostNodes = []configtypes.TrezoaNode{
 		{
 			URL:      createURL("https://ws1.example.com"),
 			Provider: "ws_provider",
@@ -435,7 +435,7 @@ func TestMethodBasedRouter_ConfigEquivalence(t *testing.T) {
 	}
 
 	// Add basic route nodes
-	legacyConfig.BasicRouteNodes = []configtypes.SolanaNode{
+	legacyConfig.BasicRouteNodes = []configtypes.TrezoaNode{
 		{
 			URL:      createURL("https://basic1.example.com"),
 			Provider: "basic_provider",
@@ -448,7 +448,7 @@ func TestMethodBasedRouter_ConfigEquivalence(t *testing.T) {
 
 	// DAS provider with all DAS methods
 	var dasMethods []string
-	for method := range solana.CNFTMethodList {
+	for method := range trezoa.CNFTMethodList {
 		dasMethods = append(dasMethods, method)
 	}
 
@@ -493,7 +493,7 @@ func TestMethodBasedRouter_ConfigEquivalence(t *testing.T) {
 	require.NoError(t, err)
 
 	// Verify DAS method support
-	for method := range solana.CNFTMethodList {
+	for method := range trezoa.CNFTMethodList {
 		legacyBalancer, legacyFound := legacyRouter.GetBalancerForMethod(method)
 		newBalancer, newFound := newRouter.GetBalancerForMethod(method)
 

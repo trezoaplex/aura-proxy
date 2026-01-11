@@ -1,17 +1,17 @@
-package solana
+package trezoa
 
 import (
 	"net/http"
 
 	"github.com/labstack/echo/v4"
 
-	"aura-proxy/internal/pkg/chains/solana"
+	"aura-proxy/internal/pkg/chains/trezoa"
 	"aura-proxy/internal/pkg/util"
 	echoUtil "aura-proxy/internal/pkg/util/echo"
 )
 
 var (
-	solanaChainHosts = []string{
+	trezoaChainHosts = []string{
 		"aura-mainnet.metaplex.com",
 		"aura-devnet.metaplex.com",
 		"mainnet-aura.metaplex.com",
@@ -39,12 +39,12 @@ type Adapter struct {
 	isMainnet        bool
 }
 
-func NewSolanaAdapter(router *MethodBasedRouter, isMainnet bool) (*Adapter, error) { //nolint:gocritic
-	return newAdapter(router, isMainnet, solana.ChainName, solana.MethodList, solanaChainHosts)
+func NewTrezoaAdapter(router *MethodBasedRouter, isMainnet bool) (*Adapter, error) { //nolint:gocritic
+	return newAdapter(router, isMainnet, trezoa.ChainName, trezoa.MethodList, trezoaChainHosts)
 }
 
 func NewEclipseAdapter(router *MethodBasedRouter, isMainnet bool) (*Adapter, error) { //nolint:gocritic
-	return newAdapter(router, isMainnet, solana.EclipseChainName, solana.MethodList, eclipseChainHosts)
+	return newAdapter(router, isMainnet, trezoa.EclipseChainName, trezoa.MethodList, eclipseChainHosts)
 }
 
 func newAdapter(router *MethodBasedRouter, isMainnet bool, chainName string, availableMethods map[string]uint, hostNames []string) (*Adapter, error) {

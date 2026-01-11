@@ -11,7 +11,7 @@ import (
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
 
-	"aura-proxy/internal/pkg/chains/solana"
+	"aura-proxy/internal/pkg/chains/trezoa"
 	"aura-proxy/internal/pkg/log"
 	"aura-proxy/internal/pkg/models"
 	"aura-proxy/internal/pkg/util"
@@ -297,22 +297,22 @@ func (c *CustomContext) GetIsPartnerNode() bool {
 }
 
 func (c *CustomContext) GetReqPerSecond() int32 {
-	if c.chainName == solana.ChainName {
+	if c.chainName == trezoa.ChainName {
 		switch c.requestType {
 		case types.RPC:
-			return c.subscription.GetPricing().GetSolanaRpc().GetRequestsPerSecond()
+			return c.subscription.GetPricing().GetTrezoaRpc().GetRequestsPerSecond()
 		case types.DAS:
-			return c.subscription.GetPricing().GetSolanaDas().GetRequestsPerSecond()
+			return c.subscription.GetPricing().GetTrezoaDas().GetRequestsPerSecond()
 		case types.GPA:
-			return c.subscription.GetPricing().GetSolanaGetProgramAccounts().GetRequestsPerSecond()
+			return c.subscription.GetPricing().GetTrezoaGetProgramAccounts().GetRequestsPerSecond()
 		case types.Websocket:
-			return c.subscription.GetPricing().GetSolanaWebsocket().GetRequestsPerSecond()
+			return c.subscription.GetPricing().GetTrezoaWebsocket().GetRequestsPerSecond()
 		case types.SWQOS:
-			return c.subscription.GetPricing().GetSolanaSwqos().GetRequestsPerSecond()
+			return c.subscription.GetPricing().GetTrezoaSwqos().GetRequestsPerSecond()
 		default:
 			return 10
 		}
-	} else if c.chainName == solana.EclipseChainName {
+	} else if c.chainName == trezoa.EclipseChainName {
 		switch c.requestType {
 		case types.RPC:
 			return c.subscription.GetPricing().GetEclipseRpc().GetRequestsPerSecond()
@@ -333,22 +333,22 @@ func (c *CustomContext) GetReqPerSecond() int32 {
 }
 
 func (c *CustomContext) GetReqCost() int64 {
-	if c.chainName == solana.ChainName {
+	if c.chainName == trezoa.ChainName {
 		switch c.requestType {
 		case types.RPC:
-			return c.subscription.GetPricing().GetSolanaRpc().GetPriceMplx()
+			return c.subscription.GetPricing().GetTrezoaRpc().GetPriceMplx()
 		case types.DAS:
-			return c.subscription.GetPricing().GetSolanaDas().GetPriceMplx()
+			return c.subscription.GetPricing().GetTrezoaDas().GetPriceMplx()
 		case types.GPA:
-			return c.subscription.GetPricing().GetSolanaGetProgramAccounts().GetPriceMplx()
+			return c.subscription.GetPricing().GetTrezoaGetProgramAccounts().GetPriceMplx()
 		case types.Websocket:
-			return c.subscription.GetPricing().GetSolanaWebsocket().GetPriceMplx()
+			return c.subscription.GetPricing().GetTrezoaWebsocket().GetPriceMplx()
 		case types.SWQOS:
-			return c.subscription.GetPricing().GetSolanaSwqos().GetPriceMplx()
+			return c.subscription.GetPricing().GetTrezoaSwqos().GetPriceMplx()
 		default:
 			return 10
 		}
-	} else if c.chainName == solana.EclipseChainName {
+	} else if c.chainName == trezoa.EclipseChainName {
 		switch c.requestType {
 		case types.RPC:
 			return c.subscription.GetPricing().GetEclipseRpc().GetPriceMplx()

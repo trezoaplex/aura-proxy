@@ -1,10 +1,10 @@
-package solana
+package trezoa
 
 import (
 	"fmt"
 	"sync"
 
-	"aura-proxy/internal/pkg/chains/solana"
+	"aura-proxy/internal/pkg/chains/trezoa"
 	"aura-proxy/internal/pkg/configtypes"
 	"aura-proxy/internal/pkg/log"
 	"aura-proxy/internal/pkg/models"
@@ -49,7 +49,7 @@ type MethodBasedRouter struct {
 }
 
 // NewMethodBasedRouter creates a new method-based router from the given configuration
-func NewMethodBasedRouter(cfg *configtypes.SolanaConfig) (*MethodBasedRouter, error) {
+func NewMethodBasedRouter(cfg *configtypes.TrezoaConfig) (*MethodBasedRouter, error) {
 	router := &MethodBasedRouter{
 		methodMap:        make(map[string]*methodTargetInfo),
 		providers:        make(map[string][]*ProxyTarget),
@@ -203,7 +203,7 @@ func (r *MethodBasedRouter) processProviders(providers []configtypes.ProviderCon
 // processBatchNodes is a helper function to process a batch of nodes into targets
 // and create a balancer from them.
 func (r *MethodBasedRouter) processBatchNodes(
-	nodes []configtypes.SolanaNode,
+	nodes []configtypes.TrezoaNode,
 	methodsToAdd map[string]struct{},
 ) ([]*ProxyTarget, []float64, error) {
 	var targets []*ProxyTarget
@@ -244,12 +244,12 @@ func (r *MethodBasedRouter) processBatchNodes(
 }
 
 // processLegacyConfig handles backward compatibility with old configuration format
-func (r *MethodBasedRouter) processLegacyConfig(cfg *configtypes.SolanaConfig) error {
+func (r *MethodBasedRouter) processLegacyConfig(cfg *configtypes.TrezoaConfig) error {
 	// Process DasAPINodes as handlers for CNFT methods
 	if len(cfg.DasAPINodes) > 0 {
 		// Create a set of CNFT methods
 		cnftMethods := make(map[string]struct{})
-		for method := range solana.CNFTMethodList {
+		for method := range trezoa.CNFTMethodList {
 			cnftMethods[method] = struct{}{}
 		}
 

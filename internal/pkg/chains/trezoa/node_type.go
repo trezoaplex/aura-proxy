@@ -1,4 +1,4 @@
-package solana
+package trezoa
 
 import (
 	"fmt"
@@ -11,11 +11,11 @@ type NodeType struct {
 
 const (
 	// supports all accounts related methods and sendTransaction
-	basicSolanaNode = "basic_node"
+	basicTrezoaNode = "basic_node"
 	// supports all accounts related methods, sendTransaction
 	// also supports transaction and blocks related methods with
-	extendedSolanaNode = "extended_node"
-	ArchiveSolanaNode  = "archive_node"
+	extendedTrezoaNode = "extended_node"
+	ArchiveTrezoaNode  = "archive_node"
 	// support all DAS-API methods
 	//fullDasAPINode     = ""
 	//basicWebsocketNode = ""
@@ -30,11 +30,11 @@ func (n NodeType) IsSupportMethod(method string) (bool, error) {
 		GetStakeActivation, GetStakeMinimumDelegation, GetTokenAccountBalance, GetTokenAccountsByDelegate, GetTokenAccountsByOwner, GetTokenLargestAccounts, GetVersion,
 		GetVoteAccounts, MinimumLedgerSlot, RequestAirdrop, SendTransaction, SimulateTransaction, GetFeeCalculatorForBlockhash, GetFeeRateGovernor, GetRecentBlockhash,
 		GetFees, GetSnapshotSlot:
-		return n.Name == basicSolanaNode || n.Name == extendedSolanaNode || n.Name == ArchiveSolanaNode, nil
+		return n.Name == basicTrezoaNode || n.Name == extendedTrezoaNode || n.Name == ArchiveTrezoaNode, nil
 	case GetBlock, GetBlockHeight, GetBlockProduction, GetBlockCommitment, GetBlocks, GetBlocksWithLimit, GetBlockTime, GetFirstAvailableBlock, GetProgramAccounts,
 		GetSignaturesForAddress, GetSignatureStatuses, GetSupply, GetTokenSupply, GetTransaction, GetTransactionCount, GetConfirmedBlock, GetConfirmedBlocks,
 		GetConfirmedBlocksWithLimit, GetConfirmedSignaturesForAddress2, GetConfirmedTransaction, GetLeaderSchedule:
-		return n.Name == extendedSolanaNode || n.Name == ArchiveSolanaNode, nil
+		return n.Name == extendedTrezoaNode || n.Name == ArchiveTrezoaNode, nil
 	default:
 		return false, fmt.Errorf("invalid requested method: %s", method)
 	}
