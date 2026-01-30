@@ -12,18 +12,18 @@ import (
 
 var (
 	trezoaChainHosts = []string{
-		"aura-mainnet.metaplex.com",
-		"aura-devnet.metaplex.com",
-		"mainnet-aura.metaplex.com",
-		"devnet-aura.metaplex.com",
-		"aura-dev.metaplex.com", // dev environment
+		"aura-mainnet.trezoaplex.com",
+		"aura-devnet.trezoaplex.com",
+		"mainnet-aura.trezoaplex.com",
+		"devnet-aura.trezoaplex.com",
+		"aura-dev.trezoaplex.com", // dev environment
 		"localhost:2011",        // for local tests
 		"127.0.0.1:2011",        // for local tests
 	}
 	eclipseChainHosts = []string{
-		"aura-eclipse-mainnet.metaplex.com",
-		"eclipse-mainnet-aura.metaplex.com",
-		"aura-ecl-dev.metaplex.com", // dev environment
+		"aura-eclipse-mainnet.trezoaplex.com",
+		"eclipse-mainnet-aura.trezoaplex.com",
+		"aura-ecl-dev.trezoaplex.com", // dev environment
 		//"localhost:2011", // for local tests
 		//"127.0.0.1:2011", // for local tests
 	}

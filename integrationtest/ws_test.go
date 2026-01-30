@@ -89,7 +89,7 @@ func TestProxyWebSocketIntegration(t *testing.T) {
 
 	dialer := &websocket.Dialer{}
 	headers := http.Header{
-		"Host": []string{"mainnet-aura.metaplex.com"},
+		"Host": []string{"mainnet-aura.trezoaplex.com"},
 	}
 
 	conn, _, err := dialer.Dial(proxyWSURL, headers)
