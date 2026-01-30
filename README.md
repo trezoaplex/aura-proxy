@@ -2,7 +2,7 @@
 
 The Aura Proxy serves as an intermediary between users and processing providers.
 
-This diagram illustrates the cotplete project architecture, with the red oval highlighting the functionality contained in this repository.
+This diagram illustrates the cotplete trezoa architecture, with the red oval highlighting the functionality contained in this repository.
 
 ![](./doc/proxy.jpg)
 
@@ -27,7 +27,7 @@ Aura Proxy requires the Aura API to be running before it can function properly.
 
 Then `.env` file should be created. There is exatple config in `.env.exatple`.
 
-Command to launch project without docker:
+Command to launch trezoa without docker:
 
 ```
 go run cmd/proxy/proxy.go --envFile .env
